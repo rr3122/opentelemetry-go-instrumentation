@@ -5,6 +5,18 @@ All you need to do is configure a few environment variables and run the instrume
 
 This guide demonstrates how to automatically instrument a Go application in Kubernetes, using Docker, and on a Linux host.
 
+## Permissions and kernel lockdown
+
+The probe for `go.opentelemetry.io/auto/sdk` uses the Linux `bpf_probe_write_user` helper to write trace and span IDs into the target process.
+This is needed for spans created with that SDK to share trace context with other automatically instrumented spans.
+Running the instrumentation with elevated privileges, as shown below, is required to load these eBPF probes.
+
+On Linux kernels 5.14 and newer, the helper is unavailable when kernel lockdown is in `integrity` or `confidentiality` mode, even if the instrumentation runs as root.
+Check `/sys/kernel/security/lockdown` on the host; `[none]` indicates that lockdown is disabled.
+If the helper is blocked, the SDK probe cannot write trace context into the application.
+There is no fallback that preserves these SDK spans' trace context, and a probe load error stops instrumentation instead of continuing without that probe.
+Run the instrumentation on a host that allows the helper if you need SDK span integration.
+
 ## Instrument an Application in Kubernetes
 
 To instrument an application running in Kubernetes, follow these steps:

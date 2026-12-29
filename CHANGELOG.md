@@ -8,6 +8,10 @@ OpenTelemetry Go Automatic Instrumentation adheres to [Semantic Versioning](http
 
 ## [Unreleased]
 
+### Changed
+
+- Document the permissions and kernel lockdown requirements for OpenTelemetry Go SDK span instrumentation. ([#1926](https://github.com/open-telemetry/opentelemetry-go-instrumentation/issues/1926))
+
 ## [v0.25.0/v1.2.2] - 2026-11-19
 
 <!-- markdownlint-disable MD028 -->
